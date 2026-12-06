@@ -587,6 +587,85 @@
       var sn = d.createElement(t); sn.async = true; sn.noModule = true; sn.src = h + s + '.js' + v; f.parentNode.insertBefore(sn, f);
     })(window, document, 'script', 'https://assets.flodesk.com', '/universal', 'fd');
   </script>
+
+  <style>
+    /* ===== homepage proposal ===== */
+    .p-hero{ background:var(--stone,#EDE5D8) url('images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; padding:7.4rem 3rem 3rem; border-bottom:1px solid rgba(61,52,40,.18); }
+    .p-hero-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:3.5rem; align-items:center; }
+    .p-carved{ margin:0 auto .2rem; line-height:0; max-width:400px; }
+    .p-carved{ position:relative; }
+    .p-carved img{ width:100%; height:auto; display:block; }
+    .p-carved-shadow{ mix-blend-mode:multiply; }
+    .p-carved-light{ position:absolute; inset:0; mix-blend-mode:screen; opacity:.55; }
+    .p-hero-text{ text-align:center; }
+    .p-breathe-orig{ position:static !important; width:auto !important; margin:1.6rem auto 0 !important; color:#3D3428 !important; gap:.7rem !important; }
+    .p-breathe-orig .breathe-ring{ width:78px; height:78px; border-color:rgba(61,52,40,.45); }
+    .p-breathe-orig .breathe-dot{ width:52px; height:52px; }
+    .p-breathe-orig .breathe-desc{ font-size:.8rem; color:#4A4034; }
+    .p-tagline{ font-family:var(--serif); font-style:italic; font-size:clamp(1.45rem,2.1vw,1.8rem); line-height:1.3; color:#3D3428; margin:0 0 .8rem; }
+    .p-sub{ font-family:var(--sans); font-size:1rem; line-height:1.7; color:#584738; margin:0 0 1.8rem; max-width:26rem; }
+    .p-tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; }
+    .p-tile{ display:block; background:#F7F3EC; padding:.7rem .7rem 1rem; color:#2C241A; box-shadow:0 16px 36px rgba(40,32,24,.2); transition:transform .5s ease, box-shadow .5s ease; }
+    .p-tile:nth-child(2){ transform:translateY(-18px); }
+    .p-tile:hover{ transform:translateY(-6px); box-shadow:0 20px 44px rgba(61,52,40,.2); }
+    .p-tile:nth-child(2):hover{ transform:translateY(-24px); }
+    .p-tile-img{ display:block; aspect-ratio:3/4; overflow:hidden; background:#E8DFD3; }
+    .p-tile-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .p-tile-name{ display:block; font-family:var(--serif); font-size:1.55rem; line-height:1.1; margin:.9rem .2rem .3rem; }
+    .p-tile-name b{ font-weight:400; font-family:var(--sans); font-size:1rem; color:#8A7560; }
+    .p-tile-meta{ display:block; font-family:var(--sans); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:#8A7560; margin:0 .2rem; }
+    .p-kicker{ font-family:var(--sans); font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; color:#8A7560; margin:0 0 .9rem; }
+    .p-h1{ font-family:var(--serif); font-weight:400; font-size:clamp(2.4rem,4.6vw,4rem); line-height:1.04; color:#3D3428; margin:0 0 1.2rem; }
+    .p-links{ display:flex; gap:.9rem; justify-content:center; align-items:center; flex-wrap:wrap; font-family:var(--sans); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; }
+    .p-links a{ color:#3D3428; border-bottom:1px solid #8A7560; padding-bottom:2px; }
+    .p-links span{ color:#B59E7D; }
+    .p-breathe{ display:inline-flex; align-items:center; gap:.55rem; background:none; border:1px solid #8A7560; border-radius:999px; padding:.7rem 1.3rem; font-family:var(--sans); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:#3D3428; cursor:pointer; }
+    .p-breathe i{ width:10px; height:10px; border-radius:50%; background:#F7F3EC; box-shadow:0 0 0 1px #8A7560; display:block; }
+    .p-lead{ background:#F7F3EC; padding:2.6rem 3rem 3rem; }
+    .p-lead-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:3rem; align-items:stretch; }
+    .p-feature{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); background:#FDFBF7; color:#2C241A; border:1px solid rgba(61,52,40,.12); }
+    .p-feature-img{ display:block; height:100%; min-height:400px; overflow:hidden; }
+    .p-feature-img img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s ease; }
+    .p-feature:hover .p-feature-img img{ transform:scale(1.03); }
+    .p-feature-text{ display:flex; flex-direction:column; justify-content:center; padding:2.2rem; gap:1rem; }
+    .p-tag,.p-list-label{ font-family:var(--sans); font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:#8A7560; margin:0; }
+    .p-feature-title{ font-family:var(--serif); font-size:clamp(1.7rem,2.6vw,2.4rem); line-height:1.12; color:#2C241A; }
+    .p-read,.p-all{ font-family:var(--sans); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:#584738; }
+    .p-list{ display:flex; flex-direction:column; }
+    .p-list-label{ padding-bottom:.9rem; border-bottom:1px solid rgba(61,52,40,.2); }
+    .p-item{ display:grid; grid-template-columns:84px minmax(0,1fr); gap:1.1rem; align-items:center; padding:1rem 0; border-bottom:1px solid rgba(61,52,40,.2); color:#2C241A; flex:1; }
+    .p-item img{ width:84px; height:84px; object-fit:cover; display:block; }
+    .p-item span{ font-family:var(--serif); font-size:1.25rem; line-height:1.2; }
+    .p-all{ padding-top:1.1rem; }
+    @media (max-width:900px){
+      .p-hero{ padding:5.4rem 0 1.6rem; overflow:hidden; }
+      .p-hero-inner{ grid-template-columns:1fr; gap:1.5rem; text-align:center; }
+      .p-hero-text{ padding:0 1.4rem; }
+      .p-carved{ margin:0 auto; max-width:320px; }
+      .p-carved img{ width:100%; }
+      .p-tagline{ font-size:1.4rem; margin:0; }
+      .p-breathe-orig{ margin-top:1.1rem !important; }
+      .p-breathe-orig .breathe-desc{ display:none; }
+      .p-breathe-orig .breathe-ring{ width:64px; height:64px; }
+      .p-breathe-orig .breathe-dot{ width:42px; height:42px; }
+      .p-sub{ margin:0 auto 1.3rem; font-size:.95rem; max-width:19rem; }
+      .p-tiles{ gap:.55rem; padding:0 1rem; }
+      .p-tile{ padding:.35rem .35rem .7rem; text-align:center; box-shadow:0 10px 22px rgba(40,32,24,.2); }
+      .p-tile:nth-child(2), .p-tile:hover, .p-tile:nth-child(2):hover{ transform:none; }
+      .p-tile-img{ aspect-ratio:4/5; }
+      .p-tile-name{ font-size:1.12rem; margin:.6rem 0 0; }
+      .p-tile-name b, .p-tile-meta{ display:none; }
+      .p-lead{ padding:1.6rem 1.2rem 2rem; }
+      .arrive-feelings{ border:none !important; padding:0 !important; gap:.5rem !important; border-radius:0 !important; }
+      .arrive-feelings button{ border:1px solid rgba(88,71,56,.4) !important; padding:.5rem 1.05rem !important; min-height:44px; }
+      .arrive-feelings button[aria-pressed="true"]{ border-color:#3D3428 !important; }
+      .p-item{ min-height:44px; }
+      .p-lead-inner{ grid-template-columns:1fr; gap:1.6rem; }
+      .p-feature{ grid-template-columns:1fr; }
+      .p-feature-img{ height:auto; min-height:0; aspect-ratio:4/3; }
+      .p-feature-text{ padding:1.4rem; }
+    }
+  </style>
 </head>
 <body>
   <nav id="navbar" class="nav-home">
@@ -604,52 +683,54 @@
     </div>
   </nav>
 
-  <section class="hero hero-photo-wrap">
-    <div class="hero-plaster hero-photo" role="img" aria-label="A woman hanging from a tree branch in a sunlit meadow"></div>
-    <div class="hero-shade"></div>
-    <div class="hero-content">
-      <h1 class="hero-word">AÏA<span>Your wellness ecosystem</span></h1>
-      <p class="hero-sub">Your safe place to be curious. A library for wellness, health, and spirituality, wherever you are on your path.</p>
+  <section class="p-hero">
+    <div class="p-hero-inner">
+      <div class="p-hero-text">
+        <h1 class="p-carved"><img class="p-carved-shadow" src="images/aia-carved-shadow.webp" alt="AÏA. Your wellness ecosystem." width="1274" height="620"><img class="p-carved-light" src="images/aia-carved-light.webp" alt="" aria-hidden="true" width="1274" height="620"></h1>
+        <p class="p-tagline">Your safe place to be curious.</p>
+        <button class="breathe-btn p-breathe-orig" type="button" onclick="openBreathe()" aria-label="Breathe: a one-minute pause">
+          <span class="breathe-ring"><span class="breathe-dot"></span></span>
+          <span class="breathe-label">Breathe</span>
+          <span class="breathe-desc">A one-minute pause.</span>
+        </button>
+      </div>
+      <div class="p-tiles">
+        <a href="/edit/" class="p-tile">
+          <span class="p-tile-img"><img src="images/home-edit-bundle.webp?v=3" alt="A bundle of AÏA Wellness newspapers tied with string"></span>
+          <span class="p-tile-name">The Edit <b>→</b></span>
+          <span class="p-tile-meta">01 · For the mind</span>
+        </a>
+        <a href="/toolkit/" class="p-tile">
+          <span class="p-tile-img"><img src="images/home-toolkit.jpg" alt="A woman resting on a clifftop meadow above the sea"></span>
+          <span class="p-tile-name">The Toolkit <b>→</b></span>
+          <span class="p-tile-meta">02 · For the heart</span>
+        </a>
+        <a href="/approved/" class="p-tile">
+          <span class="p-tile-img"><img src="images/home-products-cream.webp" alt="Cream being squeezed from a tube"></span>
+          <span class="p-tile-name">Products <b>→</b></span>
+          <span class="p-tile-meta">03 · For the body</span>
+        </a>
+      </div>
     </div>
-    <button class="breathe-btn" type="button" onclick="openBreathe()" aria-label="Breathe: a one-minute pause">
-      <span class="breathe-label">Breathe</span>
-      <span class="breathe-ring"><span class="breathe-dot"></span></span>
-      <span class="breathe-desc">A one-minute pause. Follow the circle in and out.</span>
-    </button>
   </section>
 
-  <section class="recent" aria-label="Recent from The Edit">
-    <div class="marquee-section marquee-thin">
-      <div class="marquee-track"><span class="marquee-item">Screened products</span><span class="marquee-item">The Edit</span><span class="marquee-item">Books</span><span class="marquee-item">Meditations and practices</span><span class="marquee-item">Nothing unvetted</span><span class="marquee-item">Screened products</span><span class="marquee-item">The Edit</span><span class="marquee-item">Books</span><span class="marquee-item">Meditations and practices</span><span class="marquee-item">Nothing unvetted</span></div>
-    </div>
-    <p class="recent-label">Recent from The Edit</p>
-    <div class="recent-grid">
-      <a href="/edit/wind-down-routine/" class="recent-post"><span class="recent-img"><img src="images/wind-down.jpg" alt="" loading="lazy"></span><span class="recent-title">Let’s Build Your Perfect Wind Down Routine</span></a>
-      <a href="/edit/physical-touch/" class="recent-post"><span class="recent-img"><img src="images/physical-touch.jpg" alt="" loading="lazy"></span><span class="recent-title">Why Physical Touch Is More Important Than We Think</span></a>
-      <a href="/edit/strength-training/" class="recent-post"><span class="recent-img"><img src="images/strength-training.webp" alt="" loading="lazy"></span><span class="recent-title">Why Every Woman Should Be Strength Training</span></a>
-      <a href="/edit/coconut-water/" class="recent-post"><span class="recent-img"><img src="images/coconut-water.png" alt="" loading="lazy"></span><span class="recent-title">A Coconut a Day Keeps the Liquid IV Away</span></a>
-    </div>
-  </section>
-
-
-
-  <section class="paths">
-    <div class="paths-grid">
-      <a href="/edit/" class="path">
-        <span class="path-title">The Edit<span>→</span></span>
-        <span class="path-img"><img src="images/home-edit-bundle.webp?v=3" alt="A bundle of AÏA Wellness newspapers tied with string" loading="lazy"></span>
-        <span class="path-meta">01 · For the mind</span>
+  <section class="p-lead" aria-label="Latest from The Edit">
+    <div class="p-lead-inner">
+      <a class="p-feature" href="/edit/wind-down-routine/">
+        <span class="p-feature-img"><img src="images/wind-down.jpg" alt=""></span>
+        <span class="p-feature-text">
+          <span class="p-tag">Latest from The Edit</span>
+          <span class="p-feature-title">Let’s Build Your Perfect Wind Down Routine</span>
+          <span class="p-read">Read the article →</span>
+        </span>
       </a>
-      <a href="/toolkit/" class="path">
-        <span class="path-title">The Toolkit<span>→</span></span>
-        <span class="path-img"><img src="images/home-toolkit.jpg" alt="A woman resting on a clifftop meadow above the sea" loading="lazy"></span>
-        <span class="path-meta">02 · For the heart</span>
-      </a>
-      <a href="/approved/" class="path">
-        <span class="path-title">Products<span>→</span></span>
-        <span class="path-img"><img src="images/home-products-cream.webp" alt="Cream being squeezed from a tube" loading="lazy"></span>
-        <span class="path-meta">03 · For the body</span>
-      </a>
+      <div class="p-list">
+        <p class="p-list-label">Also new</p>
+        <a href="/edit/physical-touch/" class="p-item"><img src="images/physical-touch.jpg" alt=""><span>Why Physical Touch Is More Important Than We Think</span></a>
+        <a href="/edit/strength-training/" class="p-item"><img src="images/strength-training.webp" alt=""><span>Why Every Woman Should Be Strength Training</span></a>
+        <a href="/edit/coconut-water/" class="p-item"><img src="images/coconut-water.png" alt=""><span>A Coconut a Day Keeps the Liquid IV Away</span></a>
+        <a href="/edit/" class="p-all">All articles →</a>
+      </div>
     </div>
   </section>
 
