@@ -875,39 +875,31 @@
   })();
 </script>
 <script>
-  // --- EMAIL COLLECTION ---
-  // Currently stores emails in localStorage as a backup.
-  // To connect to Kit/Buttondown/Mailchimp, replace the submitEmail function body
-  // with a fetch() call to your provider's API endpoint.
+  // --- EMAIL COLLECTION (Flodesk) ---
 
   function validateEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
+  // Sends the address to the Flodesk form "AIA Website Sign Ups".
+  // Posted through a hidden frame so the visitor stays on this page.
+  var FLODESK_FORM = 'https://form.flodesk.com/forms/6b14a09e449406d3d4566398/submit';
   function submitEmail(email, source) {
-    // Store locally as backup
-    const stored = JSON.parse(localStorage.getItem('aia_emails') || '[]');
-    if (!stored.includes(email)) {
-      stored.push(email);
-      localStorage.setItem('aia_emails', JSON.stringify(stored));
+    var frame = document.getElementById('fd-frame');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.name = 'fd-frame'; frame.id = 'fd-frame'; frame.title = 'Newsletter sign up';
+      frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1;
+      frame.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(frame);
     }
-
-    // --- SWAP THIS SECTION ---
-    // Example for Kit (ConvertKit):
-    // fetch('https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ api_key: 'YOUR_API_KEY', email: email })
-    // });
-    //
-    // Example for Buttondown:
-    // fetch('https://api.buttondown.email/v1/subscribers', {
-    //   method: 'POST',
-    //   headers: { 'Authorization': 'Token YOUR_API_KEY', 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ email: email })
-    // });
-    // --- END SWAP ---
-
+    var f = document.createElement('form');
+    f.method = 'post'; f.action = FLODESK_FORM; f.target = 'fd-frame'; f.style.display = 'none';
+    [['email', email], ['confirm_email_address', '']].forEach(function(p) {
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = p[0]; i.value = p[1]; f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
+    setTimeout(function() { f.remove(); }, 1000);
     return true;
   }
 
@@ -923,7 +915,7 @@
     }
     submitEmail(email, 'footer');
     input.value = '';
-    msg.textContent = "You're in. Welcome to AÏA.";
+    msg.textContent = "Almost there. Check your email to confirm.";
     msg.style.display = 'block';
     msg.style.color = '#B59E7D';
   }
@@ -940,7 +932,7 @@
     }
     submitEmail(email, 'popup');
     input.value = '';
-    msg.textContent = "You're in. Welcome to AÏA.";
+    msg.textContent = "Almost there. Check your email to confirm.";
     msg.style.display = 'block';
     setTimeout(function() {
       document.getElementById('aia-popup-overlay').classList.remove('is-open');
