@@ -915,9 +915,11 @@
     }
     submitEmail(email, 'footer');
     input.value = '';
+    document.getElementById('newsletter-footer-form').style.display = 'none';
     msg.textContent = "Almost there. Check your email to confirm.";
+    msg.classList.add('is-done');
     msg.style.display = 'block';
-    msg.style.color = '#B59E7D';
+    msg.style.color = '';
   }
 
   function submitPopupEmail() {
@@ -932,13 +934,17 @@
     }
     submitEmail(email, 'popup');
     input.value = '';
+    input.style.display = 'none';
+    document.querySelector('.aia-popup-btn').style.display = 'none';
     msg.textContent = "Almost there. Check your email to confirm.";
+    msg.classList.add('is-done');
     msg.style.display = 'block';
+    msg.style.color = '';
     setTimeout(function() {
       document.getElementById('aia-popup-overlay').classList.remove('is-open');
       document.body.style.overflow = '';
       localStorage.setItem('aia_popup_seen', Date.now().toString());
-    }, 1800);
+    }, 4500);
   }
 
   // Allow Enter key to submit

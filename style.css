@@ -250,3 +250,12 @@ footer {
 .newsletter .section-label { color: #8A7560 !important; }
 .newsletter h2 { color: #3D3428 !important; }
 .newsletter p { color: #584738 !important; }
+.newsletter-input { color: #3D3428 !important; }
+.newsletter-msg { color: #584738 !important; }
+.newsletter-msg.is-done, .aia-popup-msg.is-done {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.6rem !important; line-height: 1.35; font-weight: 400;
+  color: #3D3428 !important; margin-top: 0.4rem !important;
+  padding: 1.1rem 1.4rem; border-top: 1px solid #B59E7D; border-bottom: 1px solid #B59E7D;
+  display: inline-block !important;
+}
