@@ -836,13 +836,15 @@
   <div class="aia-popup">
     <button class="aia-popup-close" aria-label="Close newsletter signup">&times;</button>
     <div class="aia-popup-content">
-      <img src="images/aia-logo-dark.svg" alt="AÏA" class="aia-popup-logo">
-      <p class="aia-popup-subtitle">Your wellness ecosystem. Stay connected.</p>
+      <img src="images/aia-popup-logo.webp" alt="AÏA. Your wellness ecosystem." class="aia-popup-logo" width="1100" height="476">
+      <h2 class="aia-popup-title">Stay connected.</h2>
+      <p class="aia-popup-subtitle">Your safe place to be curious.</p>
       <div class="aia-popup-form" id="newsletter-popup-form">
-        <input type="email" id="popup-email" class="aia-popup-input" placeholder="Your email address" required />
-        <button class="aia-popup-btn" onclick="submitPopupEmail()">Join the list</button>
+        <input type="email" id="popup-email" class="aia-popup-input" placeholder="Your email address" aria-label="Your email address" required />
+        <button class="aia-popup-btn" onclick="submitPopupEmail()">Join</button>
         <p class="aia-popup-msg" id="popup-msg" style="display:none;"></p>
       </div>
+      <p class="aia-popup-note">I only send these when there is something worth reading.</p>
     </div>
   </div>
 </div>
@@ -936,6 +938,9 @@
     input.value = '';
     input.style.display = 'none';
     document.querySelector('.aia-popup-btn').style.display = 'none';
+    document.querySelector('.aia-popup-note').style.display = 'none';
+    document.querySelector('.aia-popup-subtitle').style.display = 'none';
+    document.querySelector('.aia-popup-title').style.display = 'none';
     msg.textContent = "Almost there. Check your email to confirm.";
     msg.classList.add('is-done');
     msg.style.display = 'block';
