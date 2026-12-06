@@ -226,3 +226,71 @@ footer {
   padding: 1.1rem 1.4rem; border-top: 1px solid #B59E7D; border-bottom: 1px solid #B59E7D;
   display: inline-block !important;
 }
+
+/* ============ Flodesk sign up form, dressed in AÏA style ============ */
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__container { background: transparent !important; max-width: none !important; margin: 0 !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__form { padding: 0 !important; font-family: 'DM Sans', -apple-system, sans-serif !important; color: #3D3428 !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__title,
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__subtitle { display: none !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__content,
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__fields { margin: 0 !important; max-width: none !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__field { margin: 0 !important; max-width: none !important; min-width: 0 !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__control {
+  height: 52px !important; padding: 14px 18px !important; border-radius: 0 !important;
+  font-family: 'DM Sans', -apple-system, sans-serif !important; font-size: 15px !important;
+  color: #3D3428 !important; background: transparent !important; box-shadow: none !important;
+}
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__label {
+  padding: 14px 18px !important; font-family: 'DM Sans', -apple-system, sans-serif !important;
+  font-size: 15px !important; color: #8A7560 !important; line-height: 22px !important;
+}
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__footer { margin: 0 !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__button {
+  height: 52px !important; padding: 0 28px !important; border-radius: 0 !important;
+  background: #584738 !important; border: 1px solid #584738 !important; color: #F1EADA !important;
+  font-family: 'DM Sans', -apple-system, sans-serif !important; font-size: 12px !important;
+  font-weight: 500 !important; letter-spacing: 0.22em !important; text-transform: uppercase !important;
+  cursor: pointer; transition: background 0.3s;
+}
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__button:hover { background: #3D3428 !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__success-message {
+  font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.6rem !important;
+  line-height: 1.35 !important; font-weight: 400 !important; color: #3D3428 !important;
+  padding: 1.1rem 1.4rem; border-top: 1px solid #B59E7D; border-bottom: 1px solid #B59E7D;
+}
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__error { font-family: 'DM Sans', sans-serif !important; font-size: 13px !important; color: #8A4B3A !important; }
+
+/* bottom of page: box and button side by side */
+.aia-fd-footer { max-width: 520px; margin: 0 auto; min-height: 52px; }
+.aia-fd-footer [data-ff-el="root"]:not([data-ff-stage="success"]) .ff-6b14a09e449406d3d4566398__content { display: flex !important; flex-wrap: nowrap !important; align-items: stretch !important; }
+.aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__fields { flex: 1 1 auto !important; display: block !important; }
+.aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__footer { flex: 0 0 auto !important; }
+.aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__control { border: 1px solid #B59E7D !important; border-right: none !important; }
+.aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__button { width: auto !important; }
+
+/* popup: single line, centred, full width button */
+.aia-fd-popup { padding: 0 52px; min-height: 122px; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__control { border: none !important; border-bottom: 1px solid #8A7560 !important; text-align: center !important; padding: 14px 4px !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__label { text-align: center !important; padding: 14px 4px !important; width: 100% !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__footer { margin-top: 18px !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__button { width: 100% !important; }
+@media (max-width: 600px) {
+  .aia-fd-popup { padding: 0 30px; }
+  .aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__content { flex-direction: column !important; }
+  .aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__control { border-right: 1px solid #B59E7D !important; }
+  .aia-fd-footer [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__button { width: 100% !important; }
+}
+.aia-fd [data-ff-el="root"],
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__form,
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__content,
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__fields { background: transparent !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__field { width: 100% !important; flex: none !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__control { width: 100% !important; }
+.aia-fd-popup [data-ff-el="root"]:not([data-ff-stage="success"]) .ff-6b14a09e449406d3d4566398__content { display: block !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__content,
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__fields { width: 100% !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__fields { display: block !important; }
+.aia-fd [data-ff-el="root"][data-ff-stage="success"] .ff-6b14a09e449406d3d4566398__content { display: none !important; }
+.aia-fd-popup [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__footer { display: block !important; width: 100% !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__success-message > * { display: none !important; }
+.aia-fd [data-ff-el="root"] .ff-6b14a09e449406d3d4566398__success-message::before { content: "Almost there. Check your email to confirm."; }

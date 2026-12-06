@@ -575,6 +575,18 @@
     .carousel-card h3{ margin:0 1rem .3rem; }
     .carousel-card .carousel-card-price{ margin:0 1rem 1.2rem; }
   </style>
+  <!-- Flodesk sign up form (official embed) -->
+  <script>
+    (function(w, d, t, h, s, n) {
+      w.FlodeskObject = n;
+      var fn = function() { (w[n].q = w[n].q || []).push(arguments); };
+      w[n] = w[n] || fn;
+      var f = d.getElementsByTagName(t)[0];
+      var v = '?v=' + Math.floor(new Date().getTime() / (120 * 1000)) * 60;
+      var sm = d.createElement(t); sm.async = true; sm.type = 'module'; sm.src = h + s + '.mjs' + v; f.parentNode.insertBefore(sm, f);
+      var sn = d.createElement(t); sn.async = true; sn.noModule = true; sn.src = h + s + '.js' + v; f.parentNode.insertBefore(sn, f);
+    })(window, document, 'script', 'https://assets.flodesk.com', '/universal', 'fd');
+  </script>
 </head>
 <body>
   <nav id="navbar" class="nav-home">
@@ -735,11 +747,7 @@
     <div class="newsletter-inner reveal">
       <p class="section-label">Stay connected.</p>
       <h2>We're glad you're here.</h2>
-      <div class="newsletter-form" id="newsletter-footer-form">
-        <input class="newsletter-input" type="email" id="footer-email" placeholder="Your email address" required />
-        <button class="newsletter-btn" onclick="submitFooterEmail()">Join</button>
-      </div>
-      <p class="newsletter-msg" id="footer-msg" style="display:none; font-size:0.82rem; color:#B59E7D; margin-top:1rem;"></p>
+      <div class="aia-fd aia-fd-footer" id="fd-form-footer"></div>
     </div>
   </section>
 
@@ -839,11 +847,7 @@
       <img src="images/aia-popup-logo.webp" alt="AÏA. Your wellness ecosystem." class="aia-popup-logo" width="1100" height="476">
       <h2 class="aia-popup-title">Stay connected.</h2>
       <p class="aia-popup-subtitle">Your safe place to be curious.</p>
-      <div class="aia-popup-form" id="newsletter-popup-form">
-        <input type="email" id="popup-email" class="aia-popup-input" placeholder="Your email address" aria-label="Your email address" required />
-        <button class="aia-popup-btn" onclick="submitPopupEmail()">Join</button>
-        <p class="aia-popup-msg" id="popup-msg" style="display:none;"></p>
-      </div>
+      <div class="aia-fd aia-fd-popup" id="fd-form-popup"></div>
       <p class="aia-popup-note">I only send these when there is something worth reading.</p>
     </div>
   </div>
@@ -877,84 +881,27 @@
   })();
 </script>
 <script>
-  // --- EMAIL COLLECTION (Flodesk) ---
-
-  function validateEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
-
-  // Sends the address to the Flodesk form "AIA Website Sign Ups".
-  // Posted through a hidden frame so the visitor stays on this page.
-  var FLODESK_FORM = 'https://form.flodesk.com/forms/6b14a09e449406d3d4566398/submit';
-  function submitEmail(email, source) {
-    var frame = document.getElementById('fd-frame');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.name = 'fd-frame'; frame.id = 'fd-frame'; frame.title = 'Newsletter sign up';
-      frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1;
-      frame.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
-      document.body.appendChild(frame);
-    }
-    var f = document.createElement('form');
-    f.method = 'post'; f.action = FLODESK_FORM; f.target = 'fd-frame'; f.style.display = 'none';
-    [['email', email], ['confirm_email_address', '']].forEach(function(p) {
-      var i = document.createElement('input'); i.type = 'hidden'; i.name = p[0]; i.value = p[1]; f.appendChild(i);
-    });
-    document.body.appendChild(f); f.submit();
-    setTimeout(function() { f.remove(); }, 1000);
-    return true;
-  }
-
-  function submitFooterEmail() {
-    const input = document.getElementById('footer-email');
-    const msg = document.getElementById('footer-msg');
-    const email = input.value.trim();
-    if (!validateEmail(email)) {
-      msg.textContent = 'Please enter a valid email.';
-      msg.style.display = 'block';
-      msg.style.color = '#8A7560';
-      return;
-    }
-    submitEmail(email, 'footer');
-    input.value = '';
-    document.getElementById('newsletter-footer-form').style.display = 'none';
-    msg.textContent = "Almost there. Check your email to confirm.";
-    msg.classList.add('is-done');
-    msg.style.display = 'block';
-    msg.style.color = '';
-  }
-
-  function submitPopupEmail() {
-    const input = document.getElementById('popup-email');
-    const msg = document.getElementById('popup-msg');
-    const email = input.value.trim();
-    if (!validateEmail(email)) {
-      msg.textContent = 'Please enter a valid email.';
-      msg.style.display = 'block';
-      msg.style.color = '#8A7560';
-      return;
-    }
-    submitEmail(email, 'popup');
-    input.value = '';
-    input.style.display = 'none';
-    document.querySelector('.aia-popup-btn').style.display = 'none';
-    document.querySelector('.aia-popup-note').style.display = 'none';
-    document.querySelector('.aia-popup-subtitle').style.display = 'none';
-    document.querySelector('.aia-popup-title').style.display = 'none';
-    msg.textContent = "Almost there. Check your email to confirm.";
-    msg.classList.add('is-done');
-    msg.style.display = 'block';
-    msg.style.color = '';
-    setTimeout(function() {
-      document.getElementById('aia-popup-overlay').classList.remove('is-open');
-      document.body.style.overflow = '';
-      localStorage.setItem('aia_popup_seen', Date.now().toString());
-    }, 4500);
-  }
-
-  // Allow Enter key to submit
-  document.getElementById('footer-email').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitFooterEmail(); });
-  document.getElementById('popup-email').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitPopupEmail(); });
+  // --- EMAIL COLLECTION (Flodesk official embed) ---
+  window.fd('form', { formId: '6b14a09e449406d3d4566398', containerEl: '#fd-form-footer' });
+  window.fd('form', { formId: '6b14a09e449406d3d4566398', containerEl: '#fd-form-popup' });
+  // When the popup form succeeds: tidy the popup, remember the visitor, close after a moment.
+  (function() {
+    var box = document.getElementById('fd-form-popup');
+    var done = false;
+    new MutationObserver(function() {
+      var root = box.querySelector('[data-ff-el="root"]');
+      if (done || !root || root.getAttribute('data-ff-stage') !== 'success') return;
+      done = true;
+      ['.aia-popup-note', '.aia-popup-subtitle', '.aia-popup-title'].forEach(function(q) {
+        var el = document.querySelector(q); if (el) el.style.display = 'none';
+      });
+      try { localStorage.setItem('aia_popup_seen', Date.now().toString()); } catch (e) {}
+      setTimeout(function() {
+        document.getElementById('aia-popup-overlay').classList.remove('is-open');
+        document.body.style.overflow = '';
+      }, 4500);
+    }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-ff-stage'] });
+  })();
 </script>
 
 <div class="breathe-overlay" id="breatheOverlay" role="dialog" aria-modal="true" aria-label="Breathe" onclick="closeBreathe()">
