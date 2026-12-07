@@ -11,6 +11,9 @@
   --vanilla: #F1EADA;
   --cream: #F7F3EC;
   --warm-white: #FDFBF7;
+  --beige: #ECE3D3;
+  --stone: #F7EFE1;
+  --stone-flat: #D3C2A8;
   --deep: #3D3428;
   --text-primary: #3D3428;
   --text-secondary: #6B5E4F;
@@ -24,7 +27,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
   color: var(--text-primary);
-  background: var(--warm-white);
+  background: var(--beige);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
