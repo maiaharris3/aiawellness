@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="AÏA: Products">
+  <meta property="og:description" content="Every recommendation, screened first. We read the full ingredient list so you do not have to.">
+  <meta property="og:image" content="https://aiawellness.co/images/og-image.jpg">
+  <meta property="og:url" content="https://aiawellness.co/approved/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AÏA">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Products</title>
   <link rel="stylesheet" href="/style.css">
   <style>
@@ -74,6 +81,7 @@
     .modal-section-title { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--tobacco); margin-bottom: 0.5rem; margin-top: 1.5rem; }
     .modal-text { font-size: 0.9rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 0.8rem; }
     .modal-note { font-size: 0.85rem; line-height: 1.65; color: var(--text-muted); font-style: italic; margin-bottom: 1rem; padding: 1rem 1.2rem; background: var(--cream); border-left: 2px solid var(--earth); }
+    .modal-amz { font-size: .68rem; line-height: 1.5; color: #8A7560; margin: .7rem 0 0; text-align: center; }
     .modal-buy { display: block; width: 100%; padding: 1rem; background: var(--mahogany); color: var(--cream); font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; text-align: center; text-decoration: none; transition: background 0.3s; margin-bottom: 1rem; }
     .modal-buy:hover { background: var(--tobacco); }
     .region-switch { display:flex; align-items:center; gap:.4rem; margin-left:.8rem; padding-left:1.2rem; border-left:1px solid rgba(88,71,56,.25); font-size:.66rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#6B5A46; }
@@ -365,7 +373,8 @@
     if (/^https:\/\/(www\.)?amazon\.ca\//.test(u)) label = 'Buy on Amazon.ca';
     else if (/^https:\/\/(www\.)?amazon\.com\//.test(u)) label = 'Buy on Amazon.com';
     else { label = p.cta || ('Buy at ' + p.brand); rel = 'noopener'; }
-    return '<a class="modal-buy" href="'+u+'" target="_blank" rel="'+rel+'">'+label+'</a>';
+    var amz = /amazon\.(com|ca)\//.test(u) ? '<p class="modal-amz">As an Amazon Associate I earn from qualifying purchases.</p>' : '';
+    return '<a class="modal-buy" href="'+u+'" target="_blank" rel="'+rel+'">'+label+'</a>'+amz;
   }
 
   function openModal(id) {
