@@ -17,18 +17,24 @@
   <style>
     body{ background:var(--beige,#ECE3D3); }
     .ab-paper{ background:var(--stone,#F7EFE1) url('/images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; }
-    .ab-hero{ padding:9.5rem 1.5rem 4.2rem; text-align:center; }
-    .ab-label{ font-family:var(--sans); font-size:.7rem; letter-spacing:.26em; text-transform:uppercase; color:#5E4F3E; margin:0 0 1.1rem; }
-    .ab-hero h1{ font-family:var(--serif); font-weight:400; font-size:clamp(2.2rem,4.8vw,3.5rem); line-height:1.1; color:#2C241A; margin:0 auto; max-width:760px; }
-    .ab-first{ max-width:1040px; margin:0 auto; padding:4.2rem 1.5rem 1rem; display:grid; grid-template-columns:300px minmax(0,1fr); gap:3.6rem; align-items:center; }
+    .ab-hero{ padding:8.6rem 1.5rem 3.8rem; text-align:center; }
+    .ab-label{ display:flex; align-items:center; justify-content:center; gap:1.1rem; font-family:var(--sans); font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:#5E4F3E; margin:0 0 1.5rem; }
+    .ab-label::before, .ab-label::after{ content:""; width:56px; height:1px; background:rgba(61,52,40,.45); }
+    .ab-hero h1{ font-family:var(--serif); font-weight:300; font-size:clamp(2rem,4.3vw,3.5rem); line-height:1.12; color:#2C241A; margin:0 auto; max-width:1100px; letter-spacing:-.005em; text-wrap:balance; }
+    .ab-hero h1 em{ font-style:italic; font-weight:400; }
+    .ab-rule{ display:block; width:1px; height:46px; background:rgba(61,52,40,.45); margin:1.9rem auto 0; }
+    .ab-first{ max-width:1040px; margin:0 auto; padding:3.4rem 1.5rem .4rem; display:grid; grid-template-columns:300px minmax(0,1fr); gap:3.6rem; align-items:center; }
     .ab-portrait{ margin:0; padding:.75rem; background:var(--stone-flat,#D3C2A8); box-shadow:0 14px 30px rgba(40,32,24,.18); }
     .ab-portrait img{ width:100%; height:auto; display:block; }
-    .ab-sec{ max-width:680px; margin:0 auto; padding:2.6rem 1.5rem 0; }
-    .ab-first .ab-sec{ padding:0; margin:0; max-width:none; }
-    .ab-sec h2, .ab-last h2{ font-family:var(--serif); font-weight:400; font-size:clamp(1.7rem,3vw,2.2rem); line-height:1.15; color:#2C241A; margin:0 0 1.1rem; }
-    .ab-sec p, .ab-last p{ font-size:1.02rem; line-height:1.9; color:#4A4034; font-weight:300; margin:0 0 1.15rem; }
-    p.ab-pull{ font-family:var(--serif); font-style:italic; font-size:clamp(1.35rem,2.4vw,1.65rem); line-height:1.4; color:#2C241A; font-weight:400; margin:1.5rem 0; padding-left:1.1rem; border-left:1px solid #8A7560; }
-    .ab-gap{ height:4rem; }
+    .ab-sec{ min-width:0; }
+    .ab-row{ max-width:1040px; margin:0 auto; padding:2.4rem 1.5rem 0; position:relative; }
+    .ab-row::before{ content:""; position:absolute; left:1.5rem; right:1.5rem; top:.9rem; height:1px; background:rgba(61,52,40,.18); }
+    .ab-row .ab-sec{ padding-top:1rem; }
+    .ab-row h2{ font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,3vw,2.2rem); line-height:1.15; color:#2C241A; margin:0 0 1rem; }
+    .ab-first h2, .ab-last h2{ font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,3vw,2.2rem); line-height:1.15; color:#2C241A; margin:0 0 1.1rem; }
+    .ab-sec p, .ab-last p{ font-size:1.02rem; line-height:1.8; color:#4A4034; font-weight:300; margin:0 0 1rem; }
+    p.ab-pull{ font-family:var(--serif); font-style:italic; font-size:clamp(1.35rem,2.4vw,1.65rem); line-height:1.4; color:#2C241A; font-weight:400; margin:1.2rem 0; padding-left:1.1rem; border-left:1px solid #8A7560; }
+    .ab-gap{ height:3.2rem; }
     .ab-last{ text-align:center; padding:4.4rem 1.5rem 4.8rem; }
     .ab-last p{ max-width:620px; margin-left:auto; margin-right:auto; color:#3D3428; }
     .ab-last p.ab-pull{ border:none; padding:0; }
@@ -44,20 +50,20 @@
     .ab-next{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:2.4rem; }
     .ab-next a{ font-family:var(--sans); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:#3D3428; background:#ECE3D3; border:1px solid rgba(88,71,56,.3); padding:.85rem 1.4rem; box-shadow:0 4px 10px rgba(40,32,24,.10); }
     .ab-next a:hover{ background:#F7EFE1; }
-    @media (max-width:860px){ .ab-first{ grid-template-columns:1fr; gap:2.2rem; padding-top:2.8rem; } .ab-portrait{ width:min(72vw,280px); margin:0 auto; } .ab-hero{ padding:7.5rem 1.3rem 3rem; } .ab-sec{ padding-top:2.1rem; } .ab-gap{ height:2.8rem; } }
+    @media (max-width:860px){ .ab-first{ grid-template-columns:1fr; gap:2.2rem; padding-top:2.8rem; } .ab-portrait{ width:min(72vw,280px); margin:0 auto; } .ab-hero{ padding:7.5rem 1.3rem 3rem; } .ab-row{ padding-top:2.2rem; } .ab-gap{ height:2.6rem; } .ab-hero{ padding:7.2rem 1.3rem 2.6rem; } .ab-label::before, .ab-label::after{ width:34px; } }
   </style>
 </head>
 <body>
   <nav id="navbar"><a href="/" class="nav-logo">AÏA</a><ul class="nav-links" id="navLinks"><li><a href="/edit/">The Edit</a></li><li><a href="/toolkit/">The Toolkit</a></li><li><a href="/approved/">Products</a></li><li><a href="/standard/">Our Standard</a></li><li><a href="/about/">About</a></li></ul><div class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div></nav>
   <header class="ab-hero ab-paper">
-    <p class="ab-label">About</p>
-    <h1>I built AÏA because I needed it myself.</h1>
+    <p class="ab-label"><span>About</span></p>
+    <h1>I built AÏA because I needed it <em>myself.</em></h1>
   </header>
   <div class="ab-first">
     <figure class="ab-portrait"><img src="/images/maia-portrait.webp" alt="Maïa, founder of AÏA"></figure>
     <section class="ab-sec"><h2>The Book That Changed Everything</h2><p>A few years ago, I read "Your Erroneous Zones" by Wayne Dyer. I don't really know how else to describe what happened except that something flipped in my brain.</p><p class="ab-pull">I realized I was reacting to my life instead of creating it.</p><p>That book opened a door. On the other side of it was the law of attraction. Meditation. Joe Dispenza. Neville Goddard. Rhonda Byrne. Bob Proctor. Deepak Chopra. And the slow, surreal realization that I had so much more control over my life than I ever understood. That there is another way of living that isn't dread. That love and gratitude are your currency.</p><p>I started meditating. I started paying attention to my thoughts. I started creating things instead of waiting for things to happen to me. And the whole shape of my life started to change.</p></section>
   </div>
-  <section class="ab-sec"><h2>I Don&#x27;t Have It All Figured Out</h2><p class="ab-pull">I need to say this clearly so you don't misread what this site is.</p><p>I am not sitting here claiming to have arrived. A lot of days are still a struggle. I have been through depression. I live with anxiety. I have ADD. I know what it's like to feel like your own mind is working against you.</p><p>What I also know, with my whole chest, is that there is always a way back to joy, and to loving your life, no matter how far from it you feel.</p><p>Every time I am going through something hard, I reach for the things that bring me back to myself. Books are usually the first. Every time I open a new one, I am chasing that flip of the switch. That moment where my brain goes "oh my god" and something rearranges.</p><p>That's why I built AÏA. A place where you can find everything I spent years searching for, without having to search for it yourself.</p></section><section class="ab-sec"><h2>What AÏA Is For</h2><p>AÏA is a safe space to feel good. To discover yourself. To think in new ways. To try something that might sound a little out there and not be judged for it.</p><p>Whether you have it all figured out, or you are completely lost, or you are somewhere in the middle, you are welcome here. If you want to be a little delusional about what is possible for your life, be delusional here. If you want to read things that not everyone in your life would believe in, read them here. If you want to come every day looking for that one thing that will click into place, this is the place.</p><p class="ab-pull">The real mission of AÏA is to help you feel good.</p></section><section class="ab-sec"><h2>The Products</h2><p>Once I had my awakening, I naturally started caring about what I was putting in and on my body. If I cared this much about my inner world, I was going to care about the outside too.</p><p>The hard part is that you basically can't trust anything anymore. Every brand calls itself clean. Every label is written to confuse you. Every influencer is being paid to say something is amazing. To actually know what is safe, you would have to read every ingredient on every bottle you touch for the rest of your life.</p><p class="ab-pull">So I did that part for you.</p><p>Every product here has been personally checked by me. If it is on this site, it passed. You can shop without reading the label. You can shop without second guessing. You can just shop, trust what you see, and enjoy it.</p></section>
+  <section class="ab-row"><div class="ab-sec"><h2>I Don&#x27;t Have It All Figured Out</h2><p class="ab-pull">I need to say this clearly so you don't misread what this site is.</p><p>I am not sitting here claiming to have arrived. A lot of days are still a struggle. I have been through depression. I live with anxiety. I have ADD. I know what it's like to feel like your own mind is working against you.</p><p>What I also know, with my whole chest, is that there is always a way back to joy, and to loving your life, no matter how far from it you feel.</p><p>Every time I am going through something hard, I reach for the things that bring me back to myself. Books are usually the first. Every time I open a new one, I am chasing that flip of the switch. That moment where my brain goes "oh my god" and something rearranges.</p><p>That's why I built AÏA. A place where you can find everything I spent years searching for, without having to search for it yourself.</p></div></section><section class="ab-row"><div class="ab-sec"><h2>What AÏA Is For</h2><p>AÏA is a safe space to feel good. To discover yourself. To think in new ways. To try something that might sound a little out there and not be judged for it.</p><p>Whether you have it all figured out, or you are completely lost, or you are somewhere in the middle, you are welcome here. If you want to be a little delusional about what is possible for your life, be delusional here. If you want to read things that not everyone in your life would believe in, read them here. If you want to come every day looking for that one thing that will click into place, this is the place.</p><p class="ab-pull">The real mission of AÏA is to help you feel good.</p></div></section><section class="ab-row"><div class="ab-sec"><h2>The Products</h2><p>Once I had my awakening, I naturally started caring about what I was putting in and on my body. If I cared this much about my inner world, I was going to care about the outside too.</p><p>The hard part is that you basically can't trust anything anymore. Every brand calls itself clean. Every label is written to confuse you. Every influencer is being paid to say something is amazing. To actually know what is safe, you would have to read every ingredient on every bottle you touch for the rest of your life.</p><p class="ab-pull">So I did that part for you.</p><p>Every product here has been personally checked by me. If it is on this site, it passed. You can shop without reading the label. You can shop without second guessing. You can just shop, trust what you see, and enjoy it.</p></div></section>
   <div class="ab-gap"></div>
   <section class="ab-last ab-paper">
     <h2>The One Thing I Want You to Know</h2>
