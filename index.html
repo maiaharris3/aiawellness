@@ -737,6 +737,17 @@
     .arrive-feelings button:hover{ background:#F7EFE1; }
     .arrive-feelings button[aria-pressed="true"]{ background:#3D3428; color:#F1EADA; border-color:#3D3428; }
     @media (max-width:900px){ .arrive-feelings button{ background:#ECE3D3 !important; } .arrive-feelings button[aria-pressed="true"]{ background:#3D3428 !important; } }
+    /* one Edit section: the question, then the latest article beside the picks for that feeling */
+    .home-edit{ background:#ECE3D3; padding-bottom:3.4rem; }
+    .arrive{ padding-top:3rem; }
+    .arrive-room{ margin-top:2.6rem; padding:0 3rem; }
+    .room-list{ display:flex; flex-direction:column; flex:1; transition:opacity .2s ease; }
+    .arrive-feelings button{ background:#F7EFE1; }
+    .arrive-feelings button:hover{ background:#FBF6EC; }
+    .carousel-section{ background:var(--stone,#EDE5D8) url('images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; }
+    .why{ background:#ECE3D3; }
+    .newsletter{ background:var(--stone,#EDE5D8) url('images/aia-paper-tile.webp') repeat !important; background-size:340px 340px !important; background-blend-mode:multiply !important; }
+    @media (max-width:900px){ .arrive-room{ padding:0 1.2rem; margin-top:2rem; } .home-edit{ padding-bottom:2.4rem; } .arrive-feelings button{ background:#F7EFE1 !important; } .arrive-feelings button[aria-pressed="true"]{ background:#3D3428 !important; } }
     /* handwritten sign off that writes itself when it scrolls into view */
     .why-sign{ width:min(330px,80%); margin:1.9rem 0 0; color:#3D3428; }
     .why-sign svg{ display:block; width:100%; height:auto; overflow:visible; }
@@ -811,25 +822,6 @@
     </div>
   </section>
 
-  <section class="p-lead" aria-label="Latest from The Edit">
-    <div class="p-lead-inner">
-      <a class="p-feature" href="/edit/wind-down-routine/">
-        <span class="p-feature-img"><img src="images/wind-down.jpg" alt=""></span>
-        <span class="p-feature-text">
-          <span class="p-tag">Latest from The Edit</span>
-          <span class="p-feature-title">Let’s Build Your Perfect Wind Down Routine</span>
-          <span class="p-read">Read the article →</span>
-        </span>
-      </a>
-      <div class="p-list">
-        <p class="p-list-label">Also new</p>
-        <a href="/edit/physical-touch/" class="p-item"><img src="images/physical-touch.jpg" alt=""><span>Why Physical Touch Is More Important Than We Think</span></a>
-        <a href="/edit/strength-training/" class="p-item"><img src="images/strength-training.webp" alt=""><span>Why Every Woman Should Be Strength Training</span></a>
-        <a href="/edit/coconut-water/" class="p-item"><img src="images/coconut-water.png" alt=""><span>A Coconut a Day Keeps the Liquid IV Away</span></a>
-        <a href="/edit/" class="p-all">All articles →</a>
-      </div>
-    </div>
-  </section>
 
   <section class="home-edit">
     <div class="arrive">
@@ -841,15 +833,19 @@
         <p class="arrive-by" id="arriveBy"></p>
       </div>
     </div>
-    <div class="home-edit-inner">
-      <div class="home-head">
-        <div><p class="section-label" id="roomFor">Chosen for you today</p><h2>Your reading room.</h2></div>
-        <a href="/edit/" class="view-all">All articles →</a>
-      </div>
-      <div class="home-edit-grid" id="roomGrid">
-        <a class="home-article" href="/edit/too-pretty"><img src="images/too-pretty.png" alt="Too Pretty to Work This Hard" loading="lazy"><span class="home-article-tag">Hormones · 7 min read</span><span class="home-article-title">Too Pretty to Work This Hard: The Case for Doing Less</span></a>
-        <a class="home-article" href="/edit/coconut-water"><img src="images/coconut-water.png" alt="Coconut Water" loading="lazy"><span class="home-article-tag">Food · 6 min read</span><span class="home-article-title">A Coconut a Day Keeps the Liquid IV Away</span></a>
-        <a class="home-article" href="/edit/lip-balm"><img src="images/lip-balm.png" alt="Lip Balm" loading="lazy"><span class="home-article-tag">Skincare · 8 min read</span><span class="home-article-title">The Lip Balm You're Obsessed With Is Working Against You</span></a>
+    <div class="p-lead-inner arrive-room">
+      <a class="p-feature" href="/edit/wind-down-routine/">
+        <span class="p-feature-img"><img src="images/wind-down.jpg" alt=""></span>
+        <span class="p-feature-text">
+          <span class="p-tag">Latest from The Edit</span>
+          <span class="p-feature-title">Let’s Build Your Perfect Wind Down Routine</span>
+          <span class="p-read">Read the article →</span>
+        </span>
+      </a>
+      <div class="p-list">
+        <p class="p-list-label" id="roomFor">Chosen for you today</p>
+        <div id="roomGrid" class="room-list"></div>
+        <a href="/edit/" class="p-all">All articles →</a>
       </div>
     </div>
   </section>
@@ -1111,7 +1107,7 @@
       var list = ROOM[feel]; if (!list) return;
       roomGrid.style.opacity = 0;
       setTimeout(function(){
-        roomGrid.innerHTML = list.map(function(k){ var p = POSTS[k]; return '<a class="home-article" href="/edit/'+k+'/"><img src="images/'+p[0]+'" alt="'+esc(p[2])+'" loading="lazy"><span class="home-article-tag">'+esc(p[1])+'</span><span class="home-article-title">'+esc(p[2])+'</span></a>'; }).join('');
+        roomGrid.innerHTML = list.map(function(k){ var p = POSTS[k]; return '<a class="p-item" href="/edit/'+k+'/"><img src="images/'+p[0]+'" alt="" loading="lazy"><span>'+esc(p[2])+'</span></a>'; }).join('');
         roomFor.textContent = 'Chosen for feeling ' + feel.toLowerCase();
         roomGrid.style.opacity = 1;
       }, 200);
