@@ -664,7 +664,8 @@
       .p-feature{ grid-template-columns:1fr; }
       .p-feature-img{ height:auto; min-height:0; aspect-ratio:4/3; }
       .p-feature-text{ padding:1.4rem; }
-      .p-feature{ padding:8px; border-width:6px; }
+      .p-feature{ padding:14px 14px 20px; }
+      .p-feature .p-feature-text{ padding:1.1rem .3rem 0; }
     }
   
     /* header v4: logo on top, framed sections beside the latest articles */
@@ -730,7 +731,13 @@
     .home-article-tag, .home-article-title{ padding:0 .35rem; }
     .home-edit-grid{ gap:1.6rem; }
     /* featured article: header colour panel instead of white */
-    .p-feature{ background:var(--beige,#ECE3D3); padding:10px; border:7px solid #D3C2A8; box-shadow:0 0 0 1px rgba(61,52,40,.30), 0 14px 30px rgba(40,32,24,.14); }
+    .p-feature{ display:flex; flex-direction:column; align-self:start; background:#F7EFE1; padding:22px 22px 26px; border:none; box-shadow:0 18px 40px rgba(40,32,24,.20); }
+    .p-feature .p-feature-img{ height:auto; min-height:0; aspect-ratio:4/3; }
+    .p-feature .p-feature-text{ padding:1.5rem .4rem 0; gap:.7rem; }
+    .p-feature .p-feature-title{ order:1; font-size:clamp(1.9rem,2.7vw,2.5rem); }
+    .p-feature .p-feature-title::after{ content:' \2192'; color:#8A7560; font-size:.8em; }
+    .p-feature .p-tag{ order:2; font-size:.74rem; }
+    .p-feature .p-read{ display:none; }
     .p-feature .p-tag{ color:#5E4F3E; }
     /* feelings: each one its own light pill so it reads as a choice */
     .arrive-feelings{ border:none; padding:0; gap:.55rem; border-radius:0; }
@@ -1106,7 +1113,7 @@
       roomGrid.style.opacity = 0;
       setTimeout(function(){
         roomGrid.innerHTML = list.map(function(k){ var p = POSTS[k]; return '<a class="p-item" href="/edit/'+k+'/"><img src="images/'+p[0]+'" alt="" loading="lazy"><span>'+esc(p[2])+'</span></a>'; }).join('');
-        roomFor.textContent = 'Chosen for feeling ' + feel.toLowerCase();
+        roomFor.textContent = 'Feeling ' + feel.toLowerCase();
         roomGrid.style.opacity = 1;
       }, 200);
     }
