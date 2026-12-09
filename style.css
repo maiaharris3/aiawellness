@@ -39,12 +39,12 @@ nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 1.25rem 3rem;
   display: flex; justify-content: space-between; align-items: center;
-  background: rgba(253,251,247,0.85);
+  background: rgba(236,227,211,0.88);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(181,158,125,0.1);
   transition: all 0.4s ease;
 }
-nav.scrolled { padding: 0.9rem 3rem; background: rgba(253,251,247,0.95); }
+nav.scrolled { padding: 0.9rem 3rem; background: rgba(236,227,211,0.96); }
 .nav-logo {
   font-family: var(--serif); font-size: 1.6rem; font-weight: 400;
   letter-spacing: 0.08em; color: var(--deep);

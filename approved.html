@@ -115,6 +115,14 @@
     .filter-btn:hover, .filter-btn.active { color: #F7F3EC; border-color: #3D3428; background: #3D3428; }
     @media (max-width: 600px) { .filter-bar { padding: 0.6rem 1rem; gap: 0.4rem; } .filter-btn { padding: 0.4rem 0.8rem; font-size: 0.62rem; } }
     @media (max-width: 600px) { .modal-body { padding: 1.5rem; } .modal-nav { padding: 0 1.5rem 1.5rem; } .modal-img { height: 240px; } }
+      .pg-hero{ background:var(--stone,#F7EFE1) url('/images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; }
+
+    /* two colour palette: dark beige header, light beige page */
+    .pg-section:nth-child(odd), .pg-section:nth-child(even){ background:var(--beige,#ECE3D3); }
+    .pg-section:nth-child(odd) .pg-card, .pg-section:nth-child(even) .pg-card{ background:#F7EFE1; border:1px solid rgba(88,71,56,.14); }
+    .pg-section:nth-child(odd) .pg-card-img, .pg-section:nth-child(even) .pg-card-img{ background:#F7EFE1; }
+    .modal{ background:#F7EFE1; } .modal-img{ background:#F1EADA; }
+    .filter-bar{ background:var(--stone,#F7EFE1) url('/images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; border-top:none; }
   </style>
 </head>
 <body>

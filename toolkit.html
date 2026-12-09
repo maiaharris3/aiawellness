@@ -78,6 +78,16 @@
     @media (max-width:900px){ .tk-hero{ padding:8rem 1.5rem 0; } .tk-tabs{ gap:1.4rem 2rem; } .pg-grid{ grid-template-columns:1fr 1fr; } .pg-section{ padding:3rem 1.5rem; } }
     @media (max-width:600px){ .filter-bar{ padding:.6rem 1rem; gap:.4rem; } .filter-btn{ padding:.4rem .8rem; font-size:.62rem; } .modal-body{ padding:1.5rem; } .modal-nav{ padding:1rem 1.5rem 1.5rem; } .modal-img{ height:240px; } }
     @media (max-width:480px){ .pg-grid{ grid-template-columns:1fr; } }
+      body{ background:var(--beige,#ECE3D3); }
+    .tk-hero{ background:var(--stone,#F7EFE1) url('/images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; }
+    .tk-head{ background:var(--beige,#ECE3D3); }
+
+    /* two colour palette: dark beige header, light beige page */
+    .pg-section:nth-child(odd), .pg-section:nth-child(even){ background:var(--beige,#ECE3D3); }
+    .pg-section:nth-child(odd) .pg-card, .pg-section:nth-child(even) .pg-card{ background:#F7EFE1; border:1px solid rgba(88,71,56,.14); }
+    .pg-section:nth-child(odd) .pg-card-img, .pg-section:nth-child(even) .pg-card-img{ background:#F7EFE1; }
+    .modal{ background:#F7EFE1; } .modal-img{ background:#F1EADA; }
+    .filter-bar{ background:var(--stone,#F7EFE1) url('/images/aia-paper-tile.webp') repeat; background-size:340px 340px; background-blend-mode:multiply; border-top:none; }
   </style>
 </head>
 <body>
